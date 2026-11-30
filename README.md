@@ -1,173 +1,109 @@
-# Enardo Stefanus - Portfolio Website
+# Enardo Stefanus — Portfolio
 
-A modern, responsive portfolio website built with React, Three.js, and Tailwind CSS featuring a stunning 3D interactive hero section.
+Personal portfolio of Enardo Stefanus, Full-Stack Developer / Data Analyst. A single page laid out like a printed magazine: a full-width masthead, section titles that stay pinned while content scrolls, serif headlines, mono labels and one blue accent. It has dark and light ("paper") themes.
 
-## 🚀 Features
+Live: https://enardo-stefanus.vercel.app
 
-- **3D Interactive Hero Section**: Full-screen Three.js canvas with animated geometric shapes and particle effects
-- **Responsive Design**: Optimized for mobile, tablet, and desktop devices
-- **Dark Theme**: Modern dark color scheme with smooth animations
-- **Smooth Scrolling**: Navigation with smooth scroll-to-section functionality
-- **Contact Form**: Interactive contact form with validation
-- **Project Showcase**: Detailed project cards with technology tags
-- **Skills Section**: Visual representation of technical skills
+## Stack
 
-## 🛠️ Technologies Used
+- React 18 + TypeScript + Vite 5, managed with [Bun](https://bun.sh)
+- Tailwind CSS 3, with colors as CSS variables so both themes share one set of classes
+- Google Fonts: Newsreader (headlines), Geist (body), JetBrains Mono (labels)
+- Prettier, configured the same as exodus-fe
+- Hosted on Vercel
 
-- **Frontend**: React 18 with functional components and hooks
-- **3D Graphics**: Three.js with React Three Fiber
-- **Styling**: Tailwind CSS with custom animations
-- **Build Tool**: Vite for fast development and building
-- **Icons**: Custom emoji icons for a clean, modern look
+No UI or icon libraries; the only runtime dependencies are `react` and `react-dom`.
 
-## 📦 Installation & Setup
+## Getting started
 
-### Prerequisites
-
-Make sure you have Node.js (version 16 or higher) installed on your system:
-- Download from [nodejs.org](https://nodejs.org/)
-- Verify installation: `node --version` and `npm --version`
-
-### Step 1: Clone or Download the Project
-
-If you haven't already, download or clone this project to your local machine.
-
-### Step 2: Install Dependencies
-
-Open your terminal/command prompt and navigate to the project directory:
+Requires Bun 1.3 or newer.
 
 ```bash
-cd "\Portfolio Website"
+bun install
+bun run dev
 ```
 
-Install all required dependencies:
+The dev server runs at `http://localhost:3000/`.
 
-```bash
-npm install
-```
+| Script              | What it does                                       |
+| ------------------- | -------------------------------------------------- |
+| `bun run dev`       | Start the dev server                               |
+| `bun run build`     | Type check, then build into `dist/`                |
+| `bun run preview`   | Serve the production build locally                 |
+| `bun run typecheck` | Type check only (unused variables count as errors) |
+| `bun run format`    | Format everything with Prettier                    |
 
-This will install:
-- React and React DOM
-- Three.js and React Three Fiber
-- Tailwind CSS and PostCSS
-- Vite build tool
-- All other necessary dependencies
+## Project structure
 
-### Step 3: Start the Development Server
-
-Run the development server:
-
-```bash
-npm run dev
-```
-
-The website will be available at `http://localhost:3000` and should automatically open in your browser.
-
-### Step 4: Build for Production (Optional)
-
-To create a production build:
-
-```bash
-npm run build
-```
-
-The built files will be in the `dist` folder, ready for deployment.
-
-## 🎨 Customization
-
-### Personal Information
-
-Edit the following in `src/App.jsx`:
-
-1. **Name and Title**: Update the hero section text
-2. **About Section**: Modify the biography and professional background
-3. **Skills**: Add or remove skills in the skills array
-4. **Projects**: Update project information, images, and links
-5. **Contact**: Update email, location, and social media links
-
-### Styling
-
-- **Colors**: Modify the color scheme in `tailwind.config.js`
-- **Fonts**: Change fonts in `index.css` and `tailwind.config.js`
-- **Animations**: Adjust animation timings in `tailwind.config.js`
-
-### 3D Scene
-
-The Three.js scene can be customized in the `Scene` component:
-- Modify `AnimatedSphere` for different shapes
-- Adjust `Particles` for different particle effects
-- Change colors and materials in the components
-
-## 📱 Responsive Design
-
-The website is fully responsive with breakpoints:
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-1. **Port already in use**: Change the port in `vite.config.js`
-2. **Three.js not loading**: Ensure all dependencies are installed
-3. **Styling issues**: Check if Tailwind CSS is properly configured
-4. **Build errors**: Clear node_modules and reinstall dependencies
-
-### Performance Optimization
-
-- The 3D scene is optimized for performance
-- Images are loaded from Unsplash (replace with your own)
-- Animations use CSS transforms for better performance
-
-## 📄 Project Structure
+The layout follows the feature folders in exodus-fe (for example `activities/geotagging`): `App.tsx` only renders the view, and each kind of file has its own underscore folder.
 
 ```
-Portfolio Website/
-├── src/
-│   ├── App.jsx          # Main application component
-│   ├── main.jsx         # React entry point
-│   └── index.css        # Global styles and Tailwind imports
-├── index.html           # HTML template
-├── package.json         # Dependencies and scripts
-├── vite.config.js       # Vite configuration
-├── tailwind.config.js   # Tailwind CSS configuration
-└── README.md           # This file
+src/
+├── main.tsx                     React entry point
+├── App.tsx                      Renders PortfolioView
+├── index.css                    Theme variables, base styles, shared classes
+├── _components/
+│   ├── PortfolioView.tsx        Page shell: theme, active section, reveal
+│   ├── Nav/                     Nav, MobileMenu, ThemeToggle
+│   ├── Hero/                    Hero, HeroMeta, HeroName, HeroPortrait,
+│   │                            HeroIntro, HeroCurrent, SignalField
+│   ├── Work/                    Work, WorkEntry, WorkDetail
+│   ├── Experience/              Experience, ExperienceItem
+│   ├── Skills/                  Skills, SkillRow, EducationCard
+│   ├── Contact/                 Contact, ContactLinks, Footer
+│   └── common/                  Section, Logo, DashList, StackLine
+├── _constants/                  Site content and settings
+│   ├── profile.ts               Name, roles, contact, socials, current roles
+│   ├── sections.ts              Nav sections
+│   ├── projects.ts              Projects
+│   ├── experience.ts            Work history, education, languages
+│   ├── skills.ts                Skill groups
+│   ├── logo.ts                  Dot-matrix glyphs for the logo
+│   ├── intro.ts                 Opening animation timing
+│   └── signalField.ts           Animation timing and sizes
+├── _hooks/                      useTheme, useActiveSection, useReveal,
+│                                useClock, useCopyToClipboard, useSignalField
+├── _models/                     TypeScript types for each kind of data
+├── _utils/                      Pure helpers: format, cssVar, intro, logo,
+│                                signalField
+├── assets/                      Images
+└── downloads/                   CV PDF
+public/                          Served as-is: favicon.svg, og-image.png,
+                                 robots.txt, sitemap.xml
 ```
 
-## 🎯 Key Features Explained
+## Editing content
 
-### 3D Hero Section
-- Uses React Three Fiber for React integration with Three.js
-- Animated sphere with distortion material
-- Particle system for visual effects
-- Mouse interaction with OrbitControls
+Content lives in `src/_constants/`, typed by `src/_models/`, so most updates don't touch any component. The first project in `projects.ts` is the one shown open when the page loads. Screenshots and the photo are in `src/assets/`. The downloadable CV is `src/downloads/Enardo_Stefanus_CV.pdf`; replace that file to update it.
 
-### Navigation
-- Sticky navigation bar with active section highlighting
-- Smooth scrolling between sections
-- Mobile-responsive hamburger menu
+## Animation
 
-### Projects Section
-- Responsive grid layout
-- Project cards with hover effects
-- Technology tags for each project
-- Links to live demos and GitHub repositories
+On load, the letters of the name rise in one by one, then the blue period pops and sends the first three rings across the dot field.
 
-### Contact Form
-- Form validation
-- State management with React hooks
-- Responsive design
-- Social media integration
+Behind the name, `SignalField` draws a dot-matrix grid on a canvas. Blue rings spread out from random dots, and dots near the cursor light up. The drawing logic lives in `_utils/signalField.ts` and timing values in `_constants/signalField.ts`.
 
-## 🤝 Contributing
+- Draws at most 30 frames a second, with device pixel ratio capped at 2
+- Stops when the canvas is off-screen or the tab is hidden
+- Follows the theme colors
+- When the system asks for reduced motion (on Windows: "Animation effects" off), the rings are replaced by dots fading in and out in place
 
-Feel free to fork this project and submit pull requests for improvements.
+## Theming
 
-## 📞 Support
+Both themes are CSS variables at the top of `src/index.css` (`--bg`, `--surface`, `--line`, `--fg`, `--muted`, `--subtle`, `--accent`). `tailwind.config.js` maps them to classes like `bg-surface` and `text-accent`. The chosen theme is saved in `localStorage` and applied before first paint.
 
-If you encounter any issues or have questions, please create an issue in the repository or contact me directly.
+## Deployment (Vercel)
 
----
+`vercel.json` sets the install (`bun install`), build (`bun run build`) and output (`dist`) settings, and caches the hashed files in `/assets` for a year.
 
-**Built with ❤️ by Enardo Stefanus**
+1. Push this repository to GitHub.
+2. On vercel.com, choose Add New → Project and import the repository.
+3. Set the project name to `enardo-stefanus`. The name becomes the address, `enardo-stefanus.vercel.app`.
+4. Deploy. Every push to the main branch deploys again automatically.
+
+If the project name is taken, the URLs in `index.html`, `public/robots.txt`, `public/sitemap.xml` and `package.json` need to match the name you get.
+
+## Search and link previews
+
+- `index.html` has the description, canonical URL, Open Graph tags for link previews, and a JSON-LD `Person` block that tells search engines who the page is about and links your GitHub, LinkedIn and Instagram.
+- `public/og-image.png` is the 1200×630 card shown when the link is shared.
+- After the first deploy, add the site in Google Search Console and submit `sitemap.xml` so Google indexes it, and link the site from your LinkedIn, GitHub profile and Instagram bio.
